@@ -1,0 +1,80 @@
+use Library_db;
+switched to db Library_db
+db.createCollection('books')
+{ ok: 1 }
+db.books.insertMany([])
+MongoInvalidArgumentError: Invalid BulkOperation, Batch cannot be empty
+db.books.insertMany([{title:'hp1',author:'abc',genre:'adventure',pyear:2000,ayear:2001},{title:'hp2',author:'xyz',genre:'adventure',pyear:2002,ayear:2003},{title:'hp3',author:'pqr',pyear:2005,ayear:2006}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a55aeda7c7c1c3b0812330e'),
+    '1': ObjectId('6a55aeda7c7c1c3b0812330f'),
+    '2': ObjectId('6a55aeda7c7c1c3b08123310')
+  }
+}
+db.books.find()
+{
+  _id: ObjectId('6a55aeda7c7c1c3b0812330e'),
+  title: 'hp1',
+  author: 'abc',
+  genre: 'adventure',
+  pyear: 2000,
+  ayear: 2001
+}
+{
+  _id: ObjectId('6a55aeda7c7c1c3b0812330f'),
+  title: 'hp2',
+  author: 'xyz',
+  genre: 'adventure',
+  pyear: 2002,
+  ayear: 2003
+}
+{
+  _id: ObjectId('6a55aeda7c7c1c3b08123310'),
+  title: 'hp3',
+  author: 'pqr',
+  pyear: 2005,
+  ayear: 2006
+}
+db.books.find({pyear:{$gt:2003}})
+{
+  _id: ObjectId('6a55aeda7c7c1c3b08123310'),
+  title: 'hp3',
+  author: 'pqr',
+  pyear: 2005,
+  ayear: 2006
+}
+db.books.find({author:'abc'})
+{
+  _id: ObjectId('6a55aeda7c7c1c3b0812330e'),
+  title: 'hp1',
+  author: 'abc',
+  genre: 'adventure',
+  pyear: 2000,
+  ayear: 2001
+}
+db.books.updateOne({title:'hp1'},{$inc:{ayear:1}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+db.books.updateMany({ayear:{$gt:0}},{$inc:{ayear:-1}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 3,
+  modifiedCount: 3,
+  upsertedCount: 0
+}
+db.books.deleteMany({ayear:0})
+{
+  acknowledged: true,
+  deletedCount: 0
+}
+Library_db
+
+
